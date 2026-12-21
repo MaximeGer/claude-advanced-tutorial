@@ -3,7 +3,7 @@
 | Fichier | Rôle |
 |---|---|
 | `merge.ts` | Fusion des réglages par priorité, listes cumulées |
-| `permissions.ts` | Évaluation `deny > ask > allow` (modèle simplifié) |
+| `permissions.ts` | Évaluation `deny > ask > allow`, motifs Bash (`*`, `:*`), commandes composées, grant/refus d'un skill (modèle simplifié) |
 | `memory.ts` | Découverte des `CLAUDE.md`, imports `@`, règles à `paths`, limite de `MEMORY.md` |
 | `hook-runtime.ts` | Interprétation des codes de sortie des hooks |
 | `frontmatter.ts` | Lecture de l'en-tête YAML des `.md` |

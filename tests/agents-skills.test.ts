@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   AGENT_EFFORT_LEVELS, AGENT_PERMISSION_MODES, agentFrontmatter, commandFrontmatter, commandNameFromFile,
-  outputStyleFrontmatter, renderSkillArguments, skillFrontmatter,
+  outputStyleFrontmatter, parseToolList, renderSkillArguments, skillFrontmatter,
 } from "../src/index.js";
 import { readMd } from "./helpers.js";
 
@@ -56,6 +56,41 @@ describe("skills", () => {
     expect(skillFrontmatter.safeParse({ metadata: { a: 1 }, license: "MIT", compatibility: "claude-code" }).success).toBe(true);
   });
   it("champ inconnu refusé", () => expect(skillFrontmatter.safeParse({ nom: "x" }).success).toBe(false));
+});
+
+describe("skills : restreindre les commandes (allowed-tools / disallowed-tools)", () => {
+  it("exemples commit et audit valides", () => {
+    for (const f of ["commit", "audit"]) expect(skillFrontmatter.safeParse(readMd(`project/.claude/skills/${f}/SKILL.md`).data).success).toBe(true);
+  });
+  it("commit : 4 règles git, YAML en chaîne séparée par des espaces", () => {
+    const fm = skillFrontmatter.parse(readMd("project/.claude/skills/commit/SKILL.md").data);
+    expect(parseToolList(fm["allowed-tools"]!)).toEqual(["Bash(git add *)", "Bash(git commit *)", "Bash(git status *)", "Bash(git diff *)"]);
+  });
+  it("audit : listes YAML, lecture seule", () => {
+    const fm = skillFrontmatter.parse(readMd("project/.claude/skills/audit/SKILL.md").data);
+    expect(parseToolList(fm["allowed-tools"]!)).toContain("Read");
+    expect(parseToolList(fm["disallowed-tools"]!)).toEqual(["Edit", "Write", "Bash(git push *)", "Bash(rm *)"]);
+  });
+  it.each([
+    ["espaces", "Read Grep Bash(git log *)", ["Read", "Grep", "Bash(git log *)"]],
+    ["virgules", "Read, Grep, Bash(git log *)", ["Read", "Grep", "Bash(git log *)"]],
+    ["liste YAML", ["Read", "Grep"], ["Read", "Grep"]],
+    ["espaces dans les parenthèses", "Bash(git add *) Bash(git commit *)", ["Bash(git add *)", "Bash(git commit *)"]],
+    ["virgule dans les parenthèses", "Agent(worker, researcher), Read", ["Agent(worker, researcher)", "Read"]],
+    ["script du skill", 'Bash("${CLAUDE_SKILL_DIR}/scripts/render.sh" *)', ['Bash("${CLAUDE_SKILL_DIR}/scripts/render.sh" *)']],
+    ["MCP et Skill", "mcp__srv__outil Skill(commit)", ["mcp__srv__outil", "Skill(commit)"]],
+  ])("parseToolList accepte : %s", (_n, input, expected) => expect(parseToolList(input as string | string[])).toEqual(expected));
+
+  it.each(["Read", "Read, Grep", ["Edit"], "WebFetch(domain:example.com)", "mcp__srv__*"])("règle valide : %j", (v) =>
+    expect(skillFrontmatter.safeParse({ "allowed-tools": v }).success).toBe(true));
+  it.each(["(oops)", "Bash()", "1Bash", ["Read", "(x)"]])("règle invalide refusée : %j", (v) => {
+    expect(skillFrontmatter.safeParse({ "allowed-tools": v }).success).toBe(false);
+    expect(skillFrontmatter.safeParse({ "disallowed-tools": v }).success).toBe(false);
+  });
+  it("les commandes (ancien format) valident aussi leurs règles", () => {
+    expect(commandFrontmatter.safeParse({ "allowed-tools": "Bash(git status *)" }).success).toBe(true);
+    expect(commandFrontmatter.safeParse({ "allowed-tools": "(x)" }).success).toBe(false);
+  });
 });
 
 describe("commandes (ancien format)", () => {

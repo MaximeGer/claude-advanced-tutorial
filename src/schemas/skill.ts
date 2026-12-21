@@ -1,8 +1,36 @@
 import { z } from "zod";
 import { AGENT_EFFORT_LEVELS } from "../reference/settings-files.js";
 import { hooksSchema } from "./hooks.js";
+import { permissionRule } from "./settings.js";
 
 const csvOrList = z.union([z.string(), z.array(z.string())]);
+
+/**
+ * `allowed-tools` / `disallowed-tools` : chaîne séparée par des espaces OU des virgules, ou liste YAML.
+ * Les espaces et virgules À L'INTÉRIEUR des parenthèses font partie de la règle : `Bash(git add *) Bash(git commit *)` = 2 règles.
+ */
+export function parseToolList(value: string | string[]): string[] {
+  if (Array.isArray(value)) return value.map((v) => v.trim()).filter(Boolean);
+  const out: string[] = [];
+  let depth = 0;
+  let cur = "";
+  for (const ch of value) {
+    if (ch === "(") depth++;
+    if (ch === ")") depth = Math.max(0, depth - 1);
+    if (depth === 0 && (ch === "," || /\s/.test(ch))) {
+      if (cur) out.push(cur);
+      cur = "";
+    } else cur += ch;
+  }
+  if (cur) out.push(cur);
+  return out;
+}
+
+const toolRules = csvOrList.superRefine((v, ctx) => {
+  for (const rule of parseToolList(v)) {
+    if (!permissionRule.safeParse(rule).success) ctx.addIssue({ code: "custom", message: `Règle d'outil invalide : ${rule}` });
+  }
+});
 
 /** `.claude/skills/<nom>/SKILL.md`. */
 export const skillFrontmatter = z.object({
@@ -15,8 +43,10 @@ export const skillFrontmatter = z.object({
   "disable-model-invocation": z.boolean().optional(),
   /** false : masqué du menu `/`. */
   "user-invocable": z.boolean().optional(),
-  "allowed-tools": csvOrList.optional(),
-  "disallowed-tools": csvOrList.optional(),
+  /** ACCORDE ces outils sans demander (n'en interdit aucun autre) pour la durée du skill. */
+  "allowed-tools": toolRules.optional(),
+  /** REFUSE ces outils tant que le skill est actif (comme une règle deny). */
+  "disallowed-tools": toolRules.optional(),
   model: z.string().optional(),
   effort: z.enum(AGENT_EFFORT_LEVELS).optional(),
   /** `fork` : exécution dans un sous-agent ; `agent` précise lequel ; `background`. */

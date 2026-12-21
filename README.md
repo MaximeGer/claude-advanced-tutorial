@@ -5,7 +5,7 @@ par des tests, pour comprendre **qui fait quoi**, jusque dans le détail des arg
 
 ```bash
 npm install
-npm test          # 326 tests, hors ligne, sans clé API
+npm test          # 392 tests, hors ligne, sans clé API
 npm run typecheck
 ```
 
