@@ -1,0 +1,10 @@
+{
+  "name": "demo-plugin",
+  "displayName": "Plugin de démonstration",
+  "version": "1.0.0",
+  "description": "Illustre le manifeste et les dossiers par défaut.",
+  "author": { "name": "Équipe démo" },
+  "license": "MIT",
+  "keywords": ["demo", "tutorial"],
+  "defaultEnabled": true
+}

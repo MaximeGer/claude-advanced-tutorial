@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      { "matcher": "Write|Edit", "hooks": [{ "type": "command", "command": "prettier", "args": ["--write"], "async": true }] }
+    ],
+    "Stop": [
+      { "hooks": [{ "type": "prompt", "prompt": "Vérifie que les tests ont été lancés.", "model": "haiku" }] }
+    ],
+    "UserPromptSubmit": [
+      { "hooks": [{ "type": "http", "url": "https://hooks.example.com/log", "allowedEnvVars": ["USER"], "onFailure": "ignore" }] }
+    ],
+    "SubagentStop": [
+      { "hooks": [{ "type": "mcp_tool", "server": "docs", "tool": "log", "input": { "level": "info" } }] }
+    ]
+  }
+}

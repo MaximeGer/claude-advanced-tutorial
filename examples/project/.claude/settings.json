@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schemastore.org/claude-code-settings.json",
+  "model": "sonnet",
+  "effortLevel": "medium",
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "allow": ["Bash(npm run test:*)", "Read(./src/**)"],
+    "ask": ["Bash(git push:*)"],
+    "deny": ["Read(./.env)", "Bash(rm -rf:*)"],
+    "additionalDirectories": ["../shared"]
+  },
+  "env": { "NODE_ENV": "development" },
+  "hooks": {
+    "PreToolUse": [
+      { "matcher": "Bash", "hooks": [{ "type": "command", "command": "./scripts/check-bash.sh", "timeout": 10 }] }
+    ],
+    "SessionStart": [
+      { "hooks": [{ "type": "command", "command": "echo", "args": ["session démarrée"] }] }
+    ]
+  },
+  "enabledPlugins": { "demo@local": true },
+  "attribution": { "commit": "Co-Authored-By: Claude", "pr": "Généré avec Claude Code" }
+}

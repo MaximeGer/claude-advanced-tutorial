@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "local-tools": {
+      "command": "npx",
+      "args": ["-y", "${MCP_PKG:-@acme/tools}"],
+      "env": { "TOKEN": "${ACME_TOKEN}" },
+      "timeout": 30000
+    },
+    "docs": {
+      "type": "http",
+      "url": "${DOCS_URL:-https://docs.example.com/mcp}",
+      "headers": { "Authorization": "Bearer ${DOCS_TOKEN}" },
+      "alwaysLoad": true
+    }
+  }
+}

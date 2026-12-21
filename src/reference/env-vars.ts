@@ -1,0 +1,21 @@
+/** Principales variables d'environnement (doc : « Principales variables d'environnement »). */
+export const ENV_VARS: Record<string, string> = {
+  ANTHROPIC_API_KEY: "Clé API ; remplace la connexion par abonnement",
+  ANTHROPIC_AUTH_TOKEN: "Jeton d'authentification (proxy, passerelle)",
+  ANTHROPIC_BASE_URL: "URL de base (proxy, passerelle)",
+  ANTHROPIC_MODEL: "Modèle",
+  ANTHROPIC_DEFAULT_OPUS_MODEL: "Alias opus",
+  ANTHROPIC_DEFAULT_SONNET_MODEL: "Alias sonnet",
+  ANTHROPIC_DEFAULT_HAIKU_MODEL: "Alias haiku",
+  CLAUDE_CODE_EFFORT_LEVEL: "Effort ; prime sur --effort",
+  API_TIMEOUT_MS: "Délai des appels API",
+  BASH_DEFAULT_TIMEOUT_MS: "Délai par défaut de l'outil Bash",
+  BASH_MAX_TIMEOUT_MS: "Délai maximal de l'outil Bash",
+  MCP_TIMEOUT: "Démarrage des serveurs MCP",
+  MCP_TOOL_TIMEOUT: "Appels d'outils MCP",
+  BASH_MAX_OUTPUT_LENGTH: "Limite de sortie Bash",
+  CLAUDE_CODE_FILE_READ_MAX_OUTPUT_TOKENS: "Limite de lecture de fichier",
+  CLAUDE_CONFIG_DIR: "Remplace ~/.claude",
+  CLAUDE_CODE_ENABLE_TELEMETRY: "Active la télémétrie",
+  DISABLE_TELEMETRY: "Désactive la télémétrie",
+};
