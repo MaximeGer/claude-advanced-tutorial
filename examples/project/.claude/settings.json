@@ -12,10 +12,10 @@
   "env": { "NODE_ENV": "development" },
   "hooks": {
     "PreToolUse": [
-      { "matcher": "Bash", "hooks": [{ "type": "command", "command": "./scripts/check-bash.sh", "timeout": 10 }] }
+      { "matcher": "Bash", "hooks": [{ "type": "command", "command": "echo Verification avant Bash", "timeout": 10 }] }
     ],
     "SessionStart": [
-      { "hooks": [{ "type": "command", "command": "echo", "args": ["session démarrée"] }] }
+      { "hooks": [{ "type": "command", "command": "echo Session demarree" }] }
     ]
   },
   "enabledPlugins": { "demo@local": true },

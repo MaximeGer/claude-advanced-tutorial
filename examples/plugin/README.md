@@ -27,6 +27,10 @@ Racine `{ "hooks": { "<Événement>": [ { "matcher": "…", "hooks": [ … ] } ]
 | `prompt` | `prompt`, `model` | `Stop` → vérification par un modèle |
 | `agent` | `prompt`, `model` (expérimental) | — |
 
+> **Piège `command` + `args`** : avec `args`, la commande est lancée directement comme un exécutable, **sans shell**. Une commande intégrée au shell
+> (`echo`, `cd`, `dir`…) donne alors « Executable not found in $PATH » (typique sous Windows). Pour une commande shell, mettez tout dans `command`
+> (`"command": "echo bonjour"`) et omettez `args`. Réservez `args` à un vrai exécutable (`prettier`, `node`, un script…).
+
 Champs communs : `if`, `timeout`, `statusMessage`, `once` (skills seulement).
 **Codes de sortie** d'un hook `command` : `0` succès ; `2` bloque (sur les événements qui le permettent) ; autre = erreur non bloquante.
 35 événements existent (`SessionStart`, `PreToolUse`, `Stop`…) : liste complète dans `src/reference/hook-events.ts`.
