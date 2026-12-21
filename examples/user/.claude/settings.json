@@ -1,0 +1,8 @@
+{
+  "model": "opus",
+  "language": "français",
+  "alwaysThinkingEnabled": true,
+  "permissions": { "allow": ["Read(~/notes/**)"], "deny": ["Bash(curl:*)"] },
+  "theme": "dark",
+  "editorMode": "vim"
+}
