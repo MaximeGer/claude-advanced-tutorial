@@ -28,6 +28,11 @@ npm run typecheck
 | `.worktreeinclude` | Fichiers ignorés à copier dans les worktrees | oui | — | `examples/project/` |
 | arguments `claude --…` et variables d'env | Ligne de commande | — | `src/reference/` | — |
 
+## Guides par dossier
+
+Chaque dossier a son `README.md` : [`examples/`](examples/README.md), [`examples/project/.claude/`](examples/project/.claude/README.md), [`examples/plugin/`](examples/plugin/README.md), [`src/`](src/README.md), [`tests/`](tests/README.md)…
+Commencez par `examples/README.md`.
+
 ## Ce que les tests démontrent
 
 - **Priorité** : `managed > --settings > settings.local.json > settings.json projet > settings.json utilisateur`.
