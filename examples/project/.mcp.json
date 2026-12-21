@@ -1,16 +1,29 @@
 {
   "mcpServers": {
-    "local-tools": {
-      "command": "npx",
-      "args": ["-y", "${MCP_PKG:-@acme/tools}"],
-      "env": { "TOKEN": "${ACME_TOKEN}" },
-      "timeout": 30000
-    },
-    "docs": {
-      "type": "http",
-      "url": "${DOCS_URL:-https://docs.example.com/mcp}",
-      "headers": { "Authorization": "Bearer ${DOCS_TOKEN}" },
+    "memory": {
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "@modelcontextprotocol/server-memory"],
+      "timeout": 60000,
       "alwaysLoad": true
+    },
+    "filesystem": {
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "@modelcontextprotocol/server-filesystem", "${MCP_FS_DIR:-.}"],
+      "timeout": 60000
+    },
+    "sequential-thinking": {
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "@modelcontextprotocol/server-sequential-thinking"],
+      "timeout": 60000
+    },
+    "time": {
+      "command": "uvx",
+      "args": ["mcp-server-time"],
+      "timeout": 60000
+    },
+    "deepwiki": {
+      "type": "http",
+      "url": "https://mcp.deepwiki.com/mcp"
     }
   }
 }

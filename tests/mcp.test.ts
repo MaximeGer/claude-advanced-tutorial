@@ -42,11 +42,46 @@ describe("expansion ${VAR} / ${VAR:-défaut}", () => {
     const s = mcpServerSchema.parse({ type: "http", url: "${U}", headers: { A: "Bearer ${T}" } });
     expect(expandServer(s, { U: "https://h", T: "t" })).toMatchObject({ url: "https://h", headers: { A: "Bearer t" } });
   });
-  it("l'exemple du dépôt s'expand avec des valeurs par défaut", () => {
-    const json = mcpJsonSchema.parse(readJson("project/.mcp.json"));
+  it("le gabarit à secrets s'expand avec des valeurs par défaut", () => {
+    const json = mcpJsonSchema.parse(readJson("project/mcp-variants/template-with-secrets.mcp.json"));
     const out = expandServer(json.mcpServers["docs"]!, { DOCS_TOKEN: "t" }) as any;
     expect(out.url).toBe("https://docs.example.com/mcp");
     expect(out.headers.Authorization).toBe("Bearer t");
     expect(() => expandServer(json.mcpServers["local-tools"]!, {})).toThrow(/ACME_TOKEN/);
+  });
+});
+
+describe(".mcp.json actif et variantes (serveurs de référence)", () => {
+  const win = mcpJsonSchema.parse(readJson("project/.mcp.json")).mcpServers;
+  const unix = mcpJsonSchema.parse(readJson("project/mcp-variants/linux-macos.mcp.json")).mcpServers;
+  const names = ["memory", "filesystem", "sequential-thinking", "time", "deepwiki"];
+
+  it("les deux variantes déclarent les mêmes serveurs", () => {
+    expect(Object.keys(win)).toEqual(names);
+    expect(Object.keys(unix)).toEqual(names);
+  });
+  it.each(["memory", "filesystem", "sequential-thinking"])("Windows : %s enveloppe npx dans cmd /c", (n) => {
+    const s = win[n] as { command: string; args: string[] };
+    expect(s.command).toBe("cmd");
+    expect(s.args.slice(0, 3)).toEqual(["/c", "npx", "-y"]);
+  });
+  it.each(["memory", "filesystem", "sequential-thinking"])("Linux/macOS : %s appelle npx directement", (n) => {
+    const s = unix[n] as { command: string; args: string[] };
+    expect(s.command).toBe("npx");
+    expect(s.args[0]).toBe("-y");
+  });
+  it("uvx n'a pas besoin de cmd /c, sur aucun OS", () => {
+    expect(win["time"]).toMatchObject({ command: "uvx", args: ["mcp-server-time"] });
+    expect(unix["time"]).toEqual(win["time"]);
+  });
+  it("le serveur distant déclare son type http", () => {
+    expect(win["deepwiki"]).toMatchObject({ type: "http", url: "https://mcp.deepwiki.com/mcp" });
+  });
+  it("filesystem : dossier par défaut `.`, surchargeable par MCP_FS_DIR", () => {
+    expect((expandServer(win["filesystem"]!, {}) as any).args.at(-1)).toBe(".");
+    expect((expandServer(win["filesystem"]!, { MCP_FS_DIR: "C:/data" }) as any).args.at(-1)).toBe("C:/data");
+  });
+  it("aucune variable sans défaut : le fichier actif démarre sans configuration", () => {
+    for (const s of Object.values(win)) expect(() => expandServer(s, {})).not.toThrow();
   });
 });

@@ -30,4 +30,6 @@ Si vous modifiez un exemple, lancez `npm test` : un champ inconnu ou une valeur 
 - **Pas de README dans un dossier lu par Claude** : un `.md` dans `.claude/agents/`, `.claude/commands/`, `.claude/rules/` ou
   `output-styles/` serait interprété comme un agent, une commande, une règle ou un style. Les guides de ces dossiers sont donc
   dans le README du dossier parent.
-- Certains exemples sont volontairement fictifs (les serveurs MCP pointent vers des paquets et URL imaginaires). Ils servent à montrer la **forme**, pas à être exécutés tels quels.
+- Le `.mcp.json` de `project/` utilise de vrais serveurs de référence (version Windows, `cmd /c`). Voir `project/mcp-variants/README.md` pour la version
+  Linux/macOS et les prérequis (Node.js, uv).
+- Le gabarit `mcp-variants/template-with-secrets.mcp.json` est lui volontairement fictif (jeton, domaine inventé) : il montre la forme, il ne démarre pas.
