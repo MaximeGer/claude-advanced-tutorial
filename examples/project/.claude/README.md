@@ -29,6 +29,37 @@ Dans l'exemple, `settings.json` demande `defaultMode: acceptEdits` mais `setting
 Syntaxe des règles : `Bash(npm run test:*)` = commande commençant par `npm run test`, `Read(./src/**)` = glob, `Edit` seul = tout l'outil.
 Le fichier est du **JSON strict** : pas de commentaires, pas de virgule finale.
 
+### L'effort : à quoi ça sert, qui gagne
+
+`effortLevel` règle combien de **tokens** Claude dépense : profondeur de réflexion, nombre d'appels d'outils, longueur des réponses. C'est un signal de
+comportement, pas un budget strict. Plus c'est haut, plus c'est capable et plus c'est cher (les tokens de réflexion sont facturés comme des tokens de sortie).
+Ce n'est pas un réglage obligatoire : à ajuster selon la tâche.
+
+| Niveau | Usage typique (d'après la doc) |
+|---|---|
+| `low` | Petit changement (renommer une variable) |
+| `medium` | Travail courant à portée claire |
+| `high` | Corriger un bug dans un code existant |
+| `xhigh` | Raisonnement plus profond, plus de tokens |
+| `max` | Problèmes difficiles ; à tester avant usage large (risque de trop réfléchir) |
+
+`effortLevel` **n'accepte pas `max`** (réservé à `/effort`, `--effort`, aux agents et skills). `--effort` accepte aussi `ultracode`.
+
+**Priorité, la première règle qui s'applique gagne** (résumé de la doc, à confirmer) :
+
+1. variable d'environnement `CLAUDE_CODE_EFFORT_LEVEL` (valeurs `low`…`max`, `auto`, ou non définie = aucun niveau envoyé)
+2. choix de session : `/effort` ou le sélecteur `/model`
+3. option `--effort` au lancement (ne persiste pas)
+4. réglages enregistrés : `modelSettings` (par modèle) ou `effortLevel`
+5. défaut du modèle (les sources de la doc se contredisent sur sa valeur : `medium` ou `high` selon le modèle et la page)
+
+Le champ `effort` d'un skill ou d'un sous-agent s'applique le temps de son exécution ; sa place exacte dans cette liste n'est pas claire dans la doc, mais
+`CLAUDE_CODE_EFFORT_LEVEL` l'emporte s'il est défini. `maxEffortLevel` pose un plafond : si plusieurs portées en définissent un, **le plus bas** s'applique.
+
+> **Piège** : dans le fichier de réglages **utilisateur**, Claude Code ignorerait la clé `effortLevel` de premier niveau pour les modèles récents
+> (Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2 et au-delà) : utilisez `modelSettings` ou `/effort`. Notre `effortLevel: "medium"` est dans les
+> réglages du **projet**, donc peut-être non concerné, mais ce n'est pas vérifié. Tapez `/effort` pour voir le niveau réellement appliqué.
+
 ## Les sous-dossiers
 
 > Pas de README dans ces dossiers : Claude les lirait comme des agents, commandes ou règles. Leur guide est ici.
