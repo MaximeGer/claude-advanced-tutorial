@@ -1,4 +1,6 @@
 ---
-paths: "docs/**/*.md, README.md"
+paths:
+  - "docs/**/*.md"
+  - "README.md"
 ---
-Règle pour la documentation (paths en chaîne séparée par des virgules).
+Règle pour la documentation : garder un ton clair et des exemples courts.

@@ -61,8 +61,11 @@ describe("CLAUDE.md : imports @chemin", () => {
 
 describe("règles .claude/rules", () => {
   it("paths en liste", () => expect(rulePaths(ruleFrontmatter.parse(readMd("project/.claude/rules/typescript.md").data))).toEqual(["**/*.ts", "**/*.tsx"]));
-  it("paths en chaîne séparée par des virgules", () => {
+  it("paths en tableau (docs.md)", () => {
     expect(rulePaths(ruleFrontmatter.parse(readMd("project/.claude/rules/docs.md").data))).toEqual(["docs/**/*.md", "README.md"]);
+  });
+  it("paths en chaîne séparée par des virgules (forme tolérée par Claude Code, refusée par la validation de VS Code)", () => {
+    expect(rulePaths({ paths: "docs/**/*.md, README.md" })).toEqual(["docs/**/*.md", "README.md"]);
   });
   it("sans paths : liste vide (toujours active)", () => expect(rulePaths({})).toEqual([]));
   it("sans fichier concerné : seules les règles sans `paths` sont actives", () => {

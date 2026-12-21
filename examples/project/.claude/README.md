@@ -56,7 +56,10 @@ pour du neuf, préférer les skills. Exemple : `commands/hello.md` → `/hello`.
 ### `rules/` : règles thématiques (`**/*.md`)
 Des consignes découpées par sujet. Un seul champ d'en-tête est lu : `paths` (liste de globs, ou chaîne séparée par des virgules).
 Sans `paths` → toujours active. Avec `paths` → seulement quand un fichier correspondant est concerné.
-Exemples : `general.md` (toujours), `typescript.md` (liste), `docs.md` (chaîne à virgules).
+Exemples : `general.md` (toujours), `typescript.md` et `docs.md` (tableau de globs).
+
+> **Préférez toujours le tableau YAML.** Claude Code accepte aussi une chaîne séparée par des virgules, mais l'éditeur de VS Code (Copilot) valide
+> `paths` comme « an array of glob patterns » et signale une erreur sur une chaîne. Le tableau fonctionne partout.
 
 ## À savoir
 

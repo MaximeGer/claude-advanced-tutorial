@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-/** `.claude/rules/**\/*.md` : un seul champ lu, `paths` (liste de globs ou chaîne séparée par des virgules). */
+/** `.claude/rules/**\/*.md` : un seul champ lu, `paths` (tableau de globs conseillé ; chaîne séparée par des virgules tolérée par Claude Code mais refusée par la validation de VS Code). */
 export const ruleFrontmatter = z.object({
   paths: z.union([z.string(), z.array(z.string())]).optional(),
 }).passthrough();
