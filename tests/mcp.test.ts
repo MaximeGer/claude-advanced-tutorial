@@ -54,18 +54,18 @@ describe("expansion ${VAR} / ${VAR:-défaut}", () => {
 describe(".mcp.json actif et variantes (serveurs de référence)", () => {
   const win = mcpJsonSchema.parse(readJson("project/.mcp.json")).mcpServers;
   const unix = mcpJsonSchema.parse(readJson("project/mcp-variants/linux-macos.mcp.json")).mcpServers;
-  const names = ["memory", "filesystem", "sequential-thinking", "time", "deepwiki"];
+  const names = ["memory", "filesystem", "sequential-thinking", "time", "everything", "deepwiki"];
 
   it("les deux variantes déclarent les mêmes serveurs", () => {
     expect(Object.keys(win)).toEqual(names);
     expect(Object.keys(unix)).toEqual(names);
   });
-  it.each(["memory", "filesystem", "sequential-thinking"])("Windows : %s enveloppe npx dans cmd /c", (n) => {
+  it.each(["memory", "filesystem", "sequential-thinking", "everything"])("Windows : %s enveloppe npx dans cmd /c", (n) => {
     const s = win[n] as { command: string; args: string[] };
     expect(s.command).toBe("cmd");
     expect(s.args.slice(0, 3)).toEqual(["/c", "npx", "-y"]);
   });
-  it.each(["memory", "filesystem", "sequential-thinking"])("Linux/macOS : %s appelle npx directement", (n) => {
+  it.each(["memory", "filesystem", "sequential-thinking", "everything"])("Linux/macOS : %s appelle npx directement", (n) => {
     const s = unix[n] as { command: string; args: string[] };
     expect(s.command).toBe("npx");
     expect(s.args[0]).toBe("-y");

@@ -10,10 +10,12 @@ Lancer : `npm test` (hors ligne, sans clé API).
 | `mcp.test.ts` | `.mcp.json`, transports, portées, expansion `${VAR:-défaut}` |
 | `agents-skills.test.ts` | Champs d'agents, skills, commandes, styles ; variables `$ARGUMENTS` |
 | `memory.test.ts` | `CLAUDE.md`, imports, règles à `paths`, `MEMORY.md`, frontmatter |
+| `mcp-prompts.test.ts` | Prompts MCP : réponses `prompts/list` et `prompts/get` réelles, noms de commandes, arguments, primitives |
 | `plugin.test.ts` | Manifeste de plugin |
 | `cli.test.ts` | Référentiel d'arguments + comparaison à `claude --help` local |
 | `examples.test.ts` | Chaque fichier de `examples/` validé par le bon schéma |
 | `helpers.ts` | Chemins et lecture des exemples |
+| `fixtures/` | Réponses réelles capturées sur un serveur MCP (`everything-prompts.json`) |
 
 ## Apprendre en lisant
 Les tests utilisent beaucoup `it.each` : chaque ligne d'un tableau est un cas (valeur acceptée ou refusée). Lisez le tableau comme une table de

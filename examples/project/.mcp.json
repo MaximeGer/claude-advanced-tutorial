@@ -21,6 +21,11 @@
       "args": ["mcp-server-time"],
       "timeout": 60000
     },
+    "everything": {
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "@modelcontextprotocol/server-everything"],
+      "timeout": 60000
+    },
     "deepwiki": {
       "type": "http",
       "url": "https://mcp.deepwiki.com/mcp"

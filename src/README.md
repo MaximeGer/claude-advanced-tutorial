@@ -7,6 +7,7 @@
 | `memory.ts` | Découverte des `CLAUDE.md`, imports `@`, règles à `paths`, limite de `MEMORY.md` |
 | `hook-runtime.ts` | Interprétation des codes de sortie des hooks |
 | `frontmatter.ts` | Lecture de l'en-tête YAML des `.md` |
+| `mcp-prompts.ts` | Noms des commandes de prompts MCP (`/mcp__serveur__prompt`), normalisation, association des arguments |
 | `cli-args.ts` | Reconnaissance des arguments `claude --…` |
 | `schemas/` | Un schéma Zod par type de fichier → [guide](schemas/README.md) |
 | `reference/` | Données de référence (clés, événements, arguments) → [guide](reference/README.md) |

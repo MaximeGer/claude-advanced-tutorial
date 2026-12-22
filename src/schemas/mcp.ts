@@ -62,3 +62,26 @@ export function expandServer(server: z.infer<typeof mcpServerSchema>, env: Recor
   }
   return out;
 }
+
+/** Réponse du serveur à `prompts/list` : nom, titre et description facultatifs, arguments déclarés (observé sur un vrai serveur). */
+export const mcpPromptSchema = z.object({
+  name: z.string().min(1),
+  title: z.string().optional(),
+  description: z.string().optional(),
+  arguments: z.array(z.object({
+    name: z.string().min(1),
+    description: z.string().optional(),
+    required: z.boolean().optional(),
+  })).optional(),
+});
+export const mcpPromptsListResult = z.object({ prompts: z.array(mcpPromptSchema) });
+
+/** Réponse à `prompts/get` : les messages injectés dans la conversation. */
+export const mcpPromptsGetResult = z.object({
+  description: z.string().optional(),
+  messages: z.array(z.object({
+    role: z.enum(["user", "assistant"]),
+    content: z.object({ type: z.string() }).passthrough(),
+  })).min(1),
+});
+export type McpPrompt = z.infer<typeof mcpPromptSchema>;
